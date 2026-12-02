@@ -88,7 +88,7 @@ namespace PHRP_UnitTests
 
                 if (resultCount < expectedPeptides.Count && expectedPeptides[resultCount].Length > 0)
                 {
-                    Assert.AreEqual(expectedPeptides[resultCount], peptide);
+                    Assert.That(peptide, Is.EqualTo(expectedPeptides[resultCount]));
                     peptideMatchCount++;
                 }
 
@@ -114,7 +114,7 @@ namespace PHRP_UnitTests
             Console.WriteLine("{0} DelMPPM values expected values", delMMatchCount);
 
             if (expectedResultCount > 0)
-                Assert.AreEqual(expectedResultCount, resultCount);
+                Assert.That(resultCount, Is.EqualTo(expectedResultCount));
         }
         [Test]
         [TestCase(
@@ -173,7 +173,7 @@ namespace PHRP_UnitTests
 
                 if (resultCount < expectedPeptides.Count && expectedPeptides[resultCount].Length > 0)
                 {
-                    Assert.AreEqual(expectedPeptides[resultCount], peptide);
+                    Assert.That(peptide, Is.EqualTo(expectedPeptides[resultCount]));
                     peptideMatchCount++;
                 }
 
@@ -206,7 +206,7 @@ namespace PHRP_UnitTests
             Console.WriteLine("{0} DelMPPM values expected values", delMMatchCount);
 
             if (expectedResultCount > 0)
-                Assert.AreEqual(expectedResultCount, resultCount);
+                Assert.That(resultCount, Is.EqualTo(expectedResultCount));
         }
 
         [Test]
@@ -272,7 +272,7 @@ namespace PHRP_UnitTests
 
                 if (resultCount < expectedPeptides.Count && expectedPeptides[resultCount].Length > 0)
                 {
-                    Assert.AreEqual(expectedPeptides[resultCount], peptide);
+                    Assert.That(peptide, Is.EqualTo(expectedPeptides[resultCount]));
                     peptideMatchCount++;
                 }
 
@@ -298,7 +298,7 @@ namespace PHRP_UnitTests
             Console.WriteLine("{0} DelMPPM values expected values", delMMatchCount);
 
             if (expectedResultCount > 0)
-                Assert.AreEqual(expectedResultCount, resultCount);
+                Assert.That(resultCount, Is.EqualTo(expectedResultCount));
         }
 
         [Test]
@@ -377,8 +377,11 @@ namespace PHRP_UnitTests
 
                 matchedResultIDs.Add(reader.CurrentPSM.ResultID);
 
-                Assert.AreEqual(msgfplusInfo.Peptide, reader.CurrentPSM.Peptide);
-                Assert.AreEqual(msgfplusInfo.Protein, reader.CurrentPSM.ProteinFirst);
+                using (Assert.EnterMultipleScope())
+                {
+                    Assert.That(reader.CurrentPSM.Peptide, Is.EqualTo(msgfplusInfo.Peptide));
+                    Assert.That(reader.CurrentPSM.ProteinFirst, Is.EqualTo(msgfplusInfo.Protein));
+                }
 
                 var evalueOrPvalue = GetScore(reader.CurrentPSM, "EValue", "PValue");
                 var qValueOrFDR = GetScore(reader.CurrentPSM, "QValue", "EFDR");
@@ -401,9 +404,9 @@ namespace PHRP_UnitTests
                 if (!matchedResultIDs.Contains(resultID))
                 {
                     Assert.Fail(
-                        "The reader did not return a PSM with ResultID {0}; " +
+                        $"The reader did not return a PSM with ResultID {resultID}; " +
                         "likely this peptide has multiple proteins and the given ResultID " +
-                        "is not for the first protein for this peptide in this scan", resultID);
+                        "is not for the first protein for this peptide in this scan");
                 }
             }
         }
@@ -424,7 +427,7 @@ namespace PHRP_UnitTests
 
             if (expectedResultCount > 0)
             {
-                Assert.AreEqual(expectedResultCount, precursorInfoData.Count);
+                Assert.That(precursorInfoData, Has.Count.EqualTo(expectedResultCount));
             }
 
             var initialPrecursors = new List<double>();
@@ -442,7 +445,7 @@ namespace PHRP_UnitTests
 
                 if (scansShown < initialPrecursors.Count)
                 {
-                    Assert.AreEqual(initialPrecursors[scansShown], item.Value.PrecursorMz);
+                    Assert.That(item.Value.PrecursorMz, Is.EqualTo(initialPrecursors[scansShown]));
                 }
 
                 scansShown++;
@@ -465,7 +468,7 @@ namespace PHRP_UnitTests
 
             if (expectedResultCount > 0)
             {
-                Assert.AreEqual(expectedResultCount, scanStatsData.Count);
+                Assert.That(scanStatsData, Has.Count.EqualTo(expectedResultCount));
             }
 
             var scanCount = 0;
@@ -494,7 +497,7 @@ namespace PHRP_UnitTests
 
             if (expectedResultCount > 0)
             {
-                Assert.AreEqual(expectedResultCount, extendedScanStatsData.Count);
+                Assert.That(extendedScanStatsData, Has.Count.EqualTo(expectedResultCount));
             }
 
             var scanCount = 0;
@@ -530,7 +533,7 @@ namespace PHRP_UnitTests
 
             if (expectedResultCount > 0)
             {
-                Assert.AreEqual(expectedResultCount, sicStatsData.Count);
+                Assert.That(sicStatsData, Has.Count.EqualTo(expectedResultCount));
             }
 
             var scanCount = 0;
@@ -603,7 +606,7 @@ namespace PHRP_UnitTests
 
             if (expectedResultCount > 0)
             {
-                Assert.AreEqual(expectedResultCount, reporterIonData.Count);
+                Assert.That(reporterIonData, Has.Count.EqualTo(expectedResultCount));
             }
 
             var scanCount = 0;
@@ -716,7 +719,7 @@ namespace PHRP_UnitTests
 
                 if (resultCount < expectedPeptides.Count)
                 {
-                    Assert.AreEqual(expectedPeptides[resultCount], peptide);
+                    Assert.That(peptide, Is.EqualTo(expectedPeptides[resultCount]));
                     peptideMatchCount++;
                 }
 
@@ -742,7 +745,7 @@ namespace PHRP_UnitTests
             Console.WriteLine("{0} DelMPPM values expected values", delMMatchCount);
 
             if (expectedResultCount > 0)
-                Assert.AreEqual(expectedResultCount, resultCount);
+                Assert.That(resultCount, Is.EqualTo(expectedResultCount));
         }
 
         [Test]
@@ -816,8 +819,11 @@ namespace PHRP_UnitTests
 
                 matchedResultIDs.Add(reader.CurrentPSM.ResultID);
 
-                Assert.AreEqual(topPICInfo.Peptide, reader.CurrentPSM.Peptide);
-                Assert.AreEqual(topPICInfo.Protein, reader.CurrentPSM.ProteinFirst);
+                using (Assert.EnterMultipleScope())
+                {
+                    Assert.That(reader.CurrentPSM.Peptide, Is.EqualTo(topPICInfo.Peptide));
+                    Assert.That(reader.CurrentPSM.ProteinFirst, Is.EqualTo(topPICInfo.Protein));
+                }
 
                 var featureIntensity = GetScore(reader.CurrentPSM, "Feature_Intensity");
                 var featureScore = GetScore(reader.CurrentPSM, "Feature_Score", string.Empty, string.Empty);
@@ -844,9 +850,9 @@ namespace PHRP_UnitTests
                 if (!matchedResultIDs.Contains(resultID))
                 {
                     Assert.Fail(
-                        "The reader did not return a PSM with ResultID {0}; " +
+                        $"The reader did not return a PSM with ResultID {resultID}; " +
                         "likely this peptide has multiple proteins and the given ResultID " +
-                        "is not for the first protein for this peptide in this scan", resultID);
+                        "is not for the first protein for this peptide in this scan");
                 }
             }
         }
@@ -856,17 +862,13 @@ namespace PHRP_UnitTests
             if (!expectedValue.HasValue)
             {
                 // The expected value is null, which means the observed value should be not defined
-                Assert.AreEqual(string.Empty, observedValueAsText,
-                    "{0} value is defined as {1} but was expected to be an empty string (not defined)",
-                    valueDescription, observedValueAsText);
+                Assert.That(observedValueAsText, Is.Empty, $"{valueDescription} value is defined as {observedValueAsText} but was expected to be an empty string (not defined)");
                 return;
             }
 
             if (double.TryParse(observedValueAsText, out var observedValue))
             {
-                Assert.AreEqual(expectedValue.Value, observedValue, delta,
-                    "{0} values do not match; expected {1} but actually {2}",
-                    valueDescription, expectedValue, observedValue);
+                Assert.That(observedValue, Is.EqualTo(expectedValue.Value).Within(delta), $"{valueDescription} values do not match; expected {expectedValue} but actually {observedValue}");
             }
             else
             {

@@ -81,13 +81,13 @@ namespace PHRP_UnitTests
             var replaced = processor.ReplaceMSGFModTextWithSymbol(peptide, modDef, true, out _);
             Console.WriteLine("Original: {0}", peptide);
             Console.WriteLine("Replaced: {0}", replaced);
-            Assert.AreEqual("A#TK#QIFDCK", replaced);
+            Assert.That(replaced, Is.EqualTo("A#TK#QIFDCK"));
 
             const string peptide1 = "+229.163ITVVGVGAVGM+15.995AC+57.021AISILMK+229.163";
             var replaced1 = processor.ReplaceMSGFModTextWithSymbol(peptide1, modDef, true, out _);
             Console.WriteLine("Original: {0}", peptide1);
             Console.WriteLine("Replaced: {0}", replaced1);
-            Assert.AreEqual("ITVVGVGAVGM*ACAISILMK", replaced1);
+            Assert.That(replaced1, Is.EqualTo("ITVVGVGAVGM*ACAISILMK"));
 
             // ReSharper restore StringLiteralTypo
         }

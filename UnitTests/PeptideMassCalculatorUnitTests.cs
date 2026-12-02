@@ -46,7 +46,7 @@ namespace PHRP_UnitTests
 
             Console.WriteLine("{0,-30} is {1:F5}; expected {2:F5}", strSequence, computedMass, expectedMass);
 
-            Assert.AreEqual(expectedMass, computedMass, 0.001, "Unexpected mass for the amino acid sequence");
+            Assert.That(computedMass, Is.EqualTo(expectedMass).Within(0.001), "Unexpected mass for the amino acid sequence");
         }
 
         [Test]
@@ -87,7 +87,7 @@ namespace PHRP_UnitTests
 
             Console.WriteLine("{0,-30} is {1:F5}; expected {2:F5}", strSequence, computedMass, expectedMass);
 
-            Assert.AreEqual(expectedMass, computedMass, 0.0001, "Unexpected mass for the amino acid sequence");
+            Assert.That(computedMass, Is.EqualTo(expectedMass).Within(0.0001), "Unexpected mass for the amino acid sequence");
         }
 
         [Test]
@@ -102,7 +102,7 @@ namespace PHRP_UnitTests
 
             Console.WriteLine("{0,-30} is {1:F5}; expected {2:F5}", strSequence, computedMass, expectedMass);
 
-            Assert.AreEqual(expectedMass, computedMass, 1E-05, "Unexpected mass for the empirical formula");
+            Assert.That(computedMass, Is.EqualTo(expectedMass).Within(1E-05), "Unexpected mass for the empirical formula");
         }
 
         [Test]
@@ -121,9 +121,11 @@ namespace PHRP_UnitTests
 
             Console.WriteLine("{0,-30} is {1:F5}; expected {2:F5}", strEmpiricalFormula, computedMass, expectedMass);
 
-            Assert.AreEqual(computedMass, computedMassAlt, 1E-05, "The two overloads for ComputeMonoisotopicMass reported conflicting mass values");
-
-            Assert.AreEqual(expectedMass, computedMass, 0.0001, "Unexpected mass for the empirical formula");
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(computedMassAlt, Is.EqualTo(computedMass).Within(1E-05), "The two overloads for ComputeMonoisotopicMass reported conflicting mass values");
+                Assert.That(computedMass, Is.EqualTo(expectedMass).Within(0.0001), "Unexpected mass for the empirical formula");
+            }
         }
 
         [Test]
@@ -138,9 +140,11 @@ namespace PHRP_UnitTests
 
             Console.WriteLine("{0} from {1}+ to {2}+ is {3:F5}; expected {4:F5}", massMz, currentCharge, newCharge, newMz, expectedMz);
 
-            Assert.AreEqual(newMz, newMzAlt, 1E-05, "The two overloads of ConvoluteMass reported conflicting mass values");
-
-            Assert.AreEqual(expectedMz, newMz, 0.0001, "Unexpected convoluted m/z");
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(newMzAlt, Is.EqualTo(newMz).Within(1E-05), "The two overloads of ConvoluteMass reported conflicting mass values");
+                Assert.That(newMz, Is.EqualTo(expectedMz).Within(0.0001), "Unexpected convoluted m/z");
+            }
         }
 
         [Test]
@@ -159,9 +163,11 @@ namespace PHRP_UnitTests
 
             Console.WriteLine("{0} from {1}+ to {2}+ is {3:F5}; expected {4:F5}", massMz, currentCharge, newCharge, newMz, expectedMz);
 
-            Assert.AreEqual(newMz, newMzAlt, 1E-05, "The two overloads of ConvoluteMass reported conflicting mass values");
-
-            Assert.AreEqual(expectedMz, newMz, 0.0001, "Unexpected convoluted m/z");
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(newMzAlt, Is.EqualTo(newMz).Within(1E-05), "The two overloads of ConvoluteMass reported conflicting mass values");
+                Assert.That(newMz, Is.EqualTo(expectedMz).Within(0.0001), "Unexpected convoluted m/z");
+            }
         }
 
         [Test]
@@ -200,9 +206,11 @@ namespace PHRP_UnitTests
 
             var computedMassAlt = PeptideMassCalculator.ComputeMonoisotopicMass(empiricalFormula);
 
-            Assert.AreEqual(expectedMass, computedMass, 0.0001, "Amino acid does not match the expected value");
-
-            Assert.AreEqual(computedMass, computedMassAlt, 1E-05, "GetAminoAcidMass and ComputeMonoisotopicMass do not agree on the mass for the amino acid");
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(computedMass, Is.EqualTo(expectedMass).Within(0.0001), "Amino acid does not match the expected value");
+                Assert.That(computedMassAlt, Is.EqualTo(computedMass).Within(1E-05), "GetAminoAcidMass and ComputeMonoisotopicMass do not agree on the mass for the amino acid");
+            }
         }
 
         [Test]
@@ -220,9 +228,11 @@ namespace PHRP_UnitTests
 
             Console.WriteLine("DelM of {0} Da converts to {1:F5} ppm at {2:F5} m/z ", massToConvert, convertedPPM, currentMz);
 
-            Assert.AreEqual(expectedPPM, convertedPPM, 0.0001, "PPM Conversion error");
-
-            Assert.AreEqual(massToConvert, reconvertedMass, 1E-05, "Da to PPM to Da round trip error");
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(convertedPPM, Is.EqualTo(expectedPPM).Within(0.0001), "PPM Conversion error");
+                Assert.That(reconvertedMass, Is.EqualTo(massToConvert).Within(1E-05), "Da to PPM to Da round trip error");
+            }
         }
 
         [Test]
@@ -236,8 +246,11 @@ namespace PHRP_UnitTests
 
             Console.WriteLine("{0} MH converts to {1:F5} Da and {2:F5} m/z at charge {3}", dblMH, computedMonoMass, computedMz, chargeState);
 
-            Assert.AreEqual(expectedMonoMass, computedMonoMass, 0.0001, "Monoisotopic mass mismatch");
-            Assert.AreEqual(expectedMz, computedMz, 0.0001, "M/Z mismatch");
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(computedMonoMass, Is.EqualTo(expectedMonoMass).Within(0.0001), "Monoisotopic mass mismatch");
+                Assert.That(computedMz, Is.EqualTo(expectedMz).Within(0.0001), "M/Z mismatch");
+            }
         }
     }
 }

@@ -12,7 +12,7 @@ namespace PHRP_UnitTests
     {
         // ReSharper disable once CommentTypo
 
-        // Ignore Spelling: Acetamiprid_rep2_1000V, Da, Mam
+        // Ignore Spelling: Acetamiprid_rep2_1000V, Ato, Da, Mam, PHRP, Sng
 
         // ReSharper disable StringLiteralTypo
 
@@ -61,9 +61,11 @@ namespace PHRP_UnitTests
             Console.WriteLine("Longest common string:");
             Console.WriteLine(longestCommonString);
 
-            Assert.AreEqual(expectedLongestCommonString, longestCommonString);
-
-            Assert.AreEqual(0, warnings.Count, "Warnings were reported");
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(longestCommonString, Is.EqualTo(expectedLongestCommonString));
+                Assert.That(warnings, Is.Empty, "Warnings were reported");
+            }
         }
 
         [Test]
@@ -86,7 +88,7 @@ namespace PHRP_UnitTests
 
             Console.WriteLine("{0,-7} =>  {1}", value, result);
 
-            Assert.AreEqual(expectedResult, result);
+            Assert.That(result, Is.EqualTo(expectedResult));
         }
 
         [Test]
@@ -109,7 +111,7 @@ namespace PHRP_UnitTests
 
             Console.WriteLine("{0,-7} =>  {1}", value, result);
 
-            Assert.AreEqual(expectedResult, result);
+            Assert.That(result, Is.EqualTo(expectedResult));
         }
 
         [Test]
@@ -132,7 +134,7 @@ namespace PHRP_UnitTests
 
             Console.WriteLine("{0,-7} =>  {1}", value, result);
 
-            Assert.AreEqual(expectedResult, result);
+            Assert.That(result, Is.EqualTo(expectedResult));
         }
 
         [Test]
@@ -154,7 +156,7 @@ namespace PHRP_UnitTests
 
             Console.WriteLine("{0,-2} =>  {1}", value, result);
 
-            Assert.AreEqual(expectedResult, result);
+            Assert.That(result, Is.EqualTo(expectedResult));
         }
 
         [Test]
@@ -192,7 +194,7 @@ namespace PHRP_UnitTests
                 Console.WriteLine(item);
             }
 
-            Assert.AreEqual(expectedResult, result);
+            Assert.That(result, Is.EqualTo(expectedResult));
         }
 
         [Test]
@@ -230,7 +232,7 @@ namespace PHRP_UnitTests
                 Console.WriteLine(item);
             }
 
-            Assert.AreEqual(expectedResult, result);
+            Assert.That(result, Is.EqualTo(expectedResult));
         }
 
         [Test]
@@ -253,7 +255,7 @@ namespace PHRP_UnitTests
 
             Console.WriteLine("{0,-10} =>  {1}", massErrorDa, result);
 
-            Assert.AreEqual(expectedResult, result);
+            Assert.That(result, Is.EqualTo(expectedResult));
         }
 
         [Test]
@@ -283,7 +285,7 @@ namespace PHRP_UnitTests
 
             Console.WriteLine("{0}: {1,-7} =>  {2}", resultID, value, result);
 
-            Assert.AreEqual(expectedResult, result);
+            Assert.That(result, Is.EqualTo(expectedResult));
         }
 
         [Test]
@@ -304,7 +306,7 @@ namespace PHRP_UnitTests
 
             Console.WriteLine("{0,-7} =>  {1}", value, result);
 
-            Assert.AreEqual(expectedResult, result);
+            Assert.That(result, Is.EqualTo(expectedResult));
         }
     }
 }

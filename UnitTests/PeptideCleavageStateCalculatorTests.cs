@@ -8,6 +8,8 @@ namespace PHRP_UnitTests
     [TestFixture]
     public class PeptideCleavageStateCalculatorTests
     {
+        // Ignore Spelling: PHRP
+
         private PeptideCleavageStateCalculator mCleavageStateCalculator;
 
         [SetUp]
@@ -44,9 +46,12 @@ namespace PHRP_UnitTests
         {
             PeptideCleavageStateCalculator.SplitPrefixAndSuffixFromSequence(sequence, out var primarySequence, out var prefix, out var suffix);
 
-            Assert.AreEqual(expectedPrimarySeq, primarySequence);
-            Assert.AreEqual(expectedPrefix, prefix);
-            Assert.AreEqual(expectedSuffix, suffix);
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(primarySequence, Is.EqualTo(expectedPrimarySeq));
+                Assert.That(prefix, Is.EqualTo(expectedPrefix));
+                Assert.That(suffix, Is.EqualTo(expectedSuffix));
+            }
         }
 
         [Test]
@@ -89,7 +94,7 @@ namespace PHRP_UnitTests
         {
             var cleavageState = mCleavageStateCalculator.ComputeCleavageState(sequence);
 
-            Assert.AreEqual(expectedCleavageState, cleavageState);
+            Assert.That(cleavageState, Is.EqualTo(expectedCleavageState));
         }
 
         [Test]
@@ -112,7 +117,7 @@ namespace PHRP_UnitTests
         {
             var missedCleavages = mCleavageStateCalculator.ComputeNumberOfMissedCleavages(sequence);
 
-            Assert.AreEqual(expectedMissedCleavages, missedCleavages);
+            Assert.That(missedCleavages, Is.EqualTo(expectedMissedCleavages));
         }
 
         [Test]
@@ -133,7 +138,7 @@ namespace PHRP_UnitTests
         {
             var terminusState = mCleavageStateCalculator.ComputeTerminusState(sequence);
 
-            Assert.AreEqual(expectedTerminusState, terminusState);
+            Assert.That(terminusState, Is.EqualTo(expectedTerminusState));
         }
     }
 }
