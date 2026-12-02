@@ -2125,47 +2125,57 @@ namespace PHRPReader.Data
         /// <summary>
         /// Result ID
         /// </summary>
-        ResultID = 0,
+        ResultID,
 
         /// <summary>
         /// Scan
         /// </summary>
-        Scan = 1,
+        Scan,
+
+        /// <summary>
+        /// Retention time (elution time)
+        /// </summary>
+        RetentionTime,
 
         /// <summary>
         /// Proteoform spectrum match ID
         /// </summary>
-        Prsm_ID = 2,
+        Prsm_ID,
 
         /// <summary>
         /// Spectrum ID
         /// </summary>
-        Spectrum_ID = 3,
+        Spectrum_ID,
+
+        /// <summary>
+        /// Precursor ID
+        /// </summary>
+        Precursor_ID,
 
         /// <summary>
         /// Fragmentation method
         /// </summary>
-        FragMethod = 4,
+        FragMethod,
 
         /// <summary>
         /// Charge
         /// </summary>
-        Charge = 5,
+        Charge,
 
         /// <summary>
         /// Precursor m/z
         /// </summary>
-        PrecursorMZ = 6,
+        PrecursorMZ,
 
         /// <summary>
         /// Precursor error, in Daltons
         /// </summary>
-        DelM = 7,
+        DelM,
 
         /// <summary>
         /// Precursor error, in ppm
         /// </summary>
-        DelMPPM = 8,
+        DelMPPM,
 
         /// <summary>
         /// Theoretical monoisotopic peptide MH (computed by PHRP)
@@ -2173,42 +2183,67 @@ namespace PHRPReader.Data
         /// <remarks>
         /// This is (M+H)+
         /// </remarks>
-        MH = 9,
+        MH,
+
+        /// <summary>
+        /// N-Terminal label mass
+        /// </summary>
+        NTerminal_Label_Mass,
+
+        /// <summary>
+        /// Previous amino acid
+        /// </summary>
+        Previous_Amino_Acid,
 
         /// <summary>
         /// Peptide sequence with prefix and suffix residues and also with modification mass values, e.g. [42.01]
         /// </summary>
-        Peptide = 10,
+        Peptide,
+
+        /// <summary>
+        /// Next amino acid
+        /// </summary>
+        Next_Amino_Acid,
 
         /// <summary>
         /// Proteoform ID
         /// </summary>
-        Proteoform_ID = 11,
+        Proteoform_ID,
+
+        /// <summary>
+        /// Proteoform intensity
+        /// </summary>
+        Proteoform_Intensity,
+
+        /// <summary>
+        /// Feature ID
+        /// </summary>
+        Feature_ID,
 
         /// <summary>
         /// Feature intensity
         /// </summary>
-        Feature_Intensity = 12,
+        Feature_Intensity,
 
         /// <summary>
         /// Feature score
         /// </summary>
-        Feature_Score = 13,
+        Feature_Score,
 
         /// <summary>
         /// Feature apex time (in minutes)
         /// </summary>
-        Feature_Apex_Time = 14,
+        Feature_Apex_Time,
 
         /// <summary>
         /// Number of proteins for this peptide (aka proteoform)
         /// </summary>
-        Protein_Count = 15,
+        Protein_Count,
 
         /// <summary>
         /// Protein name
         /// </summary>
-        Protein = 16,
+        Protein,
 
         /// <summary>
         /// Protein N-terminus state
@@ -2220,42 +2255,57 @@ namespace PHRPReader.Data
         ///   NME
         ///   NME_ACETYLATION
         /// </remarks>
-        Protein_Nterminal_Form = 17,
+        Protein_Nterminal_Form,
 
         /// <summary>
         /// Residue start
         /// </summary>
-        ResidueStart = 18,
+        ResidueStart,
 
         /// <summary>
         /// Residue end
         /// </summary>
-        ResidueEnd = 19,
+        ResidueEnd,
 
         /// <summary>
-        /// Unexpected Mod Count
+        /// Unexpected mod count
         /// </summary>
-        Unexpected_Mod_Count = 20,
+        Unexpected_Mod_Count,
 
         /// <summary>
-        /// Peak Count
+        /// Unexpected modifications details
         /// </summary>
-        Peak_Count = 21,
+        Unexpected_Modifications_Details,
+
+        /// <summary>
+        /// Peak count
+        /// </summary>
+        Peak_Count,
 
         /// <summary>
         /// Matched peak count
         /// </summary>
-        Matched_Peak_Count = 22,
+        Matched_Peak_Count,
 
         /// <summary>
         /// Matched fragment ion count
         /// </summary>
-        Matched_Fragment_Ion_Count = 23,
+        Matched_Fragment_Ion_Count,
+
+        /// <summary>
+        /// Matched experimental fragment ions
+        /// </summary>
+        Matched_Exp_Fragments,
+
+        /// <summary>
+        /// Matched theoretical fragment ions
+        /// </summary>
+        Matched_Theo_Fragments,
 
         /// <summary>
         /// P-value
         /// </summary>
-        PValue = 24,
+        PValue,
 
         /// <summary>
         /// Ranked score
@@ -2263,27 +2313,42 @@ namespace PHRPReader.Data
         /// <remarks>
         /// Rank 1 means lowest (best) p-value, 2 means next higher p-value, etc. (ties get the same rank)
         /// </remarks>
-        Rank_PValue = 25,
+        Rank_PValue,
 
         /// <summary>
-        /// E-Value
+        /// E-value
         /// </summary>
-        EValue = 26,
+        EValue,
 
         /// <summary>
-        /// Q Value
+        /// Q value
         /// </summary>
-        QValue = 27,
+        QValue,
 
         /// <summary>
-        /// Proteoform Q Value
+        /// Proteoform Q value
         /// </summary>
-        Proteoform_QValue = 28,
+        Proteoform_QValue,
+
+        /// <summary>
+        /// Protein level Q value
+        /// </summary>
+        Protein_Level_QValue,
+
+        /// <summary>
+        /// Proteoform classification
+        /// </summary>
+        Proteoform_Classification,
 
         /// <summary>
         /// Variable PTMs
         /// </summary>
-        VariablePTMs = 29
+        VariablePTMs,
+
+        /// <summary>
+        /// Variable PTMs details
+        /// </summary>
+        Variable_PTMs_Details
     }
 
     /// <summary>

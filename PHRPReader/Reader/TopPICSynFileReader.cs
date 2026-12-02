@@ -139,16 +139,23 @@ namespace PHRPReader.Reader
             {
                 { "ResultID", TopPICSynFileColumns.ResultID },
                 { "Scan", TopPICSynFileColumns.Scan },
+                { "Retention_Time", TopPICSynFileColumns.RetentionTime },
                 { "Prsm_ID", TopPICSynFileColumns.Prsm_ID },
                 { "Spectrum_ID", TopPICSynFileColumns.Spectrum_ID },
+                { "Precursor_ID", TopPICSynFileColumns.Precursor_ID },
                 { "FragMethod", TopPICSynFileColumns.FragMethod },
                 { "Charge", TopPICSynFileColumns.Charge },
                 { "PrecursorMZ", TopPICSynFileColumns.PrecursorMZ },
                 { "DelM", TopPICSynFileColumns.DelM },
                 { "DelM_PPM", TopPICSynFileColumns.DelMPPM },
                 { "MH", TopPICSynFileColumns.MH },
+                { "NTerminal_Label_Mass", TopPICSynFileColumns.NTerminal_Label_Mass },
+                { "Previous_Amino_Acid", TopPICSynFileColumns.Previous_Amino_Acid },
                 { "Peptide", TopPICSynFileColumns.Peptide },
+                { "Next_Amino_Acid", TopPICSynFileColumns.Next_Amino_Acid },
                 { "Proteoform_ID", TopPICSynFileColumns.Proteoform_ID },
+                { "Proteoform_Intensity", TopPICSynFileColumns.Proteoform_Intensity },
+                { "Feature_ID", TopPICSynFileColumns.Feature_ID },
                 { "Feature_Intensity", TopPICSynFileColumns.Feature_Intensity },
                 { "Feature_Score", TopPICSynFileColumns.Feature_Score },
                 { "Feature_Apex_Time", TopPICSynFileColumns.Feature_Apex_Time },
@@ -158,25 +165,28 @@ namespace PHRPReader.Reader
                 { "ResidueStart", TopPICSynFileColumns.ResidueStart },
                 { "ResidueEnd", TopPICSynFileColumns.ResidueEnd },
                 { "Unexpected_Mod_Count", TopPICSynFileColumns.Unexpected_Mod_Count },
+                { "Unexpected_Modifications_Details", TopPICSynFileColumns.Unexpected_Modifications_Details },
                 { "Peak_Count", TopPICSynFileColumns.Peak_Count },
                 { "Matched_Peak_Count", TopPICSynFileColumns.Matched_Peak_Count },
                 { "Matched_Fragment_Ion_Count", TopPICSynFileColumns.Matched_Fragment_Ion_Count },
+                { "Matched_Exp_Fragments", TopPICSynFileColumns.Matched_Exp_Fragments },
+                { "Matched_Theo_Fragments", TopPICSynFileColumns.Matched_Theo_Fragments },
                 { "PValue", TopPICSynFileColumns.PValue },
                 { "Rank_PValue", TopPICSynFileColumns.Rank_PValue },
                 { "EValue", TopPICSynFileColumns.EValue },
                 { "QValue", TopPICSynFileColumns.QValue },
             };
 
-            if (!includeLegacyNames)
+            if (includeLegacyNames)
             {
-                headerColumns.Add("Proteoform_QValue", TopPICSynFileColumns.Proteoform_QValue);
-                headerColumns.Add("Variable_PTMs", TopPICSynFileColumns.VariablePTMs);
-                return headerColumns;
+                headerColumns.Add("Proteoform_FDR", TopPICSynFileColumns.Proteoform_QValue);
             }
 
-            headerColumns.Add("Proteoform_FDR", TopPICSynFileColumns.Proteoform_QValue);
             headerColumns.Add("Proteoform_QValue", TopPICSynFileColumns.Proteoform_QValue);
+            headerColumns.Add("Protein_Level_QValue", TopPICSynFileColumns.Protein_Level_QValue);
+            headerColumns.Add("Proteoform_Classification", TopPICSynFileColumns.Proteoform_Classification);
             headerColumns.Add("Variable_PTMs", TopPICSynFileColumns.VariablePTMs);
+            headerColumns.Add("Variable_PTMs_Details", TopPICSynFileColumns.Variable_PTMs_Details);
 
             return headerColumns;
         }

@@ -39,7 +39,7 @@ namespace PeptideHitResultsProcessor.Processor
         /// <param name="options">Options</param>
         public TopPICResultsProcessor(PHRPOptions options) : base(options)
         {
-            FileDate = "September 13, 2022";
+            FileDate = "December 1, 2026";
         }
 
         /// <summary>
@@ -86,38 +86,54 @@ namespace PeptideHitResultsProcessor.Processor
         /// </summary>
         private enum TopPICResultsFileColumns
         {
-            SpectrumFileName = 0,
-            Prsm_ID = 1,
-            Spectrum_ID = 2,
-            FragMethod = 3,
-            Scans = 4,
-            RetentionTime = 5,
-            Peaks = 6,
-            Charge = 7,
-            Precursor_mass = 8,             // Monoisotopic mass value of the observed precursor_mz
-            Adjusted_precursor_mass = 9,    // Theoretical monoisotopic mass of the peptide (including mods), as computed by TopPIC; typically identical to Proteoform_mass
-            Proteoform_ID = 10,
-            Feature_intensity = 11,
-            Feature_score = 12,
-            Feature_apex_time = 13,         // Feature apex in v1.4; Feature apex time in v1.5
-            Protein_hits = 14,
-            Protein_accession = 15,
-            Protein_description = 16,
-            First_residue = 17,
-            Last_residue = 18,
-            Special_amino_acids = 19,
-            Proteoform = 20,
-            Proteoform_mass = 21,           // Theoretical monoisotopic mass of the peptide (including mods), as computed by TopPIC; typically identical to Adjusted_precursor_mass
-            Protein_Nterminal_form = 22,
-            Unexpected_modifications = 23,
-            Variable_PTMs = 24,
-            MIScore = 25,
-            Matched_peaks = 26,
-            Matched_fragment_ions = 27,
-            Pvalue = 28,                    // Deprecated with 1.5
-            Evalue = 29,
-            Qvalue = 30,                    // Spectral FDR, or PepFDR, or Spectrum-level Q-value
-            Proteoform_QValue = 31          // Proteoform-level Q-value
+            SpectrumFileName,
+            Prsm_ID,
+            Spectrum_ID,
+            Precursor_ID,
+            FragMethod,
+            Scans,
+            RetentionTime,
+            Peaks,
+            Charge,
+            Precursor_mass,             // Monoisotopic mass value of the observed precursor_mz
+            Adjusted_precursor_mass,    // Theoretical monoisotopic mass of the peptide (including mods), as computed by TopPIC; typically identical to Proteoform_mass
+            NTerminal_Label_Mass,
+            Proteoform_ID,
+            Proteoform_Intensity,
+            Feature_ID,
+            Feature_intensity,
+            Feature_score,
+            Feature_apex_time,           // Feature apex in v1.4; Feature apex time in v1.5
+            Protein_hits,
+            Protein_accession,
+            Protein_description,
+            First_residue,
+            Last_residue,
+            Special_amino_acids,
+            Database_Protein_Sequence,
+            Previous_Amino_Acid,
+            Proteoform,
+            Next_Amino_Acid,
+            ProForma,
+            Proteoform_mass,            // Theoretical monoisotopic mass of the peptide (including mods), as computed by TopPIC; typically identical to Adjusted_precursor_mass
+            Protein_Nterminal_form,
+            Fixed_PTMs,
+            Unexpected_modifications_count,
+            Unexpected_modifications_details,
+            Variable_PTMs_count,
+            Variable_PTMs_details,
+            MIScore,
+            Alternative_PTM_explanation,
+            Matched_peaks,
+            Matched_exp_fragments,
+            Matched_fragment_ions,
+            Matched_theo_fragments,
+            Pvalue,                     // Deprecated with 1.5
+            Evalue,
+            Qvalue,                     // Spectral FDR, or PepFDR, or Spectrum-level Q-value
+            Proteoform_QValue,          // Proteoform-level Q-value
+            Protein_level_QValue,       // Protein-level Q-value
+            Proteoform_classification
         }
 
         private int mDeltaMassWarningCount;
@@ -444,6 +460,9 @@ namespace PeptideHitResultsProcessor.Processor
             if (string.IsNullOrWhiteSpace(targetResult.Spectrum_ID))
                 targetResult.Spectrum_ID = sourceResult.Spectrum_ID;
 
+            if (string.IsNullOrWhiteSpace(targetResult.Precursor_ID))
+                targetResult.Precursor_ID = sourceResult.Precursor_ID;
+
             if (string.IsNullOrWhiteSpace(targetResult.FragMethod))
                 targetResult.FragMethod = sourceResult.FragMethod;
 
@@ -463,14 +482,14 @@ namespace PeptideHitResultsProcessor.Processor
 
             targetResult.ChargeNum = sourceResult.ChargeNum;
 
-            if (string.IsNullOrWhiteSpace(targetResult.Precursor_mass))
-                targetResult.Precursor_mass = sourceResult.Precursor_mass;
+            if (string.IsNullOrWhiteSpace(targetResult.Precursor_Mass))
+                targetResult.Precursor_Mass = sourceResult.Precursor_Mass;
 
             if (string.IsNullOrWhiteSpace(targetResult.PrecursorMZ))
                 targetResult.PrecursorMZ = sourceResult.PrecursorMZ;
 
-            if (string.IsNullOrWhiteSpace(targetResult.Adjusted_precursor_mass))
-                targetResult.Adjusted_precursor_mass = sourceResult.Adjusted_precursor_mass;
+            if (string.IsNullOrWhiteSpace(targetResult.Adjusted_Precursor_Mass))
+                targetResult.Adjusted_Precursor_Mass = sourceResult.Adjusted_Precursor_Mass;
 
             if (string.IsNullOrWhiteSpace(targetResult.MH))
                 targetResult.MH = sourceResult.MH;
@@ -481,8 +500,17 @@ namespace PeptideHitResultsProcessor.Processor
             if (string.IsNullOrWhiteSpace(targetResult.DelM_PPM))
                 targetResult.DelM_PPM = sourceResult.DelM_PPM;
 
+            if (string.IsNullOrWhiteSpace(targetResult.NTerminal_Label_Mass))
+                targetResult.NTerminal_Label_Mass = sourceResult.NTerminal_Label_Mass;
+
             if (string.IsNullOrWhiteSpace(targetResult.Proteoform_ID))
                 targetResult.Proteoform_ID = sourceResult.Proteoform_ID;
+
+            if (string.IsNullOrWhiteSpace(targetResult.Proteoform_Intensity))
+                targetResult.Proteoform_Intensity = sourceResult.Proteoform_Intensity;
+
+            if (string.IsNullOrWhiteSpace(targetResult.Feature_ID))
+                targetResult.Feature_ID = sourceResult.Feature_ID;
 
             if (string.IsNullOrWhiteSpace(targetResult.Feature_Intensity))
                 targetResult.Feature_Intensity = sourceResult.Feature_Intensity;
@@ -508,30 +536,60 @@ namespace PeptideHitResultsProcessor.Processor
             if (string.IsNullOrWhiteSpace(targetResult.Special_amino_acids))
                 targetResult.Special_amino_acids = sourceResult.Special_amino_acids;
 
+            if (string.IsNullOrWhiteSpace(targetResult.Database_Protein_Sequence))
+                targetResult.Database_Protein_Sequence = sourceResult.Database_Protein_Sequence;
+
+            if (string.IsNullOrWhiteSpace(targetResult.Previous_Amino_Acid))
+                targetResult.Previous_Amino_Acid = sourceResult.Previous_Amino_Acid;
+
             // The prefix and suffix residues in the proteoform sequence correspond to the first protein listed in the TopPIC_PrSMs.txt file
             if (string.IsNullOrWhiteSpace(targetResult.Proteoform))
                 targetResult.Proteoform = sourceResult.Proteoform;
 
-            if (string.IsNullOrWhiteSpace(targetResult.Protein_Nterminal_Form))
-                targetResult.Protein_Nterminal_Form = sourceResult.Protein_Nterminal_Form;
+            if (string.IsNullOrWhiteSpace(targetResult.Next_Amino_Acid))
+                targetResult.Next_Amino_Acid = sourceResult.Next_Amino_Acid;
+
+            if (string.IsNullOrWhiteSpace(targetResult.ProForma))
+                targetResult.ProForma = sourceResult.ProForma;
 
             if (string.IsNullOrWhiteSpace(targetResult.Proteoform_mass))
                 targetResult.Proteoform_mass = sourceResult.Proteoform_mass;
 
+            if (string.IsNullOrWhiteSpace(targetResult.Protein_Nterminal_Form))
+                targetResult.Protein_Nterminal_Form = sourceResult.Protein_Nterminal_Form;
+
+            if (string.IsNullOrWhiteSpace(targetResult.Fixed_PTMs))
+                targetResult.Fixed_PTMs = sourceResult.Fixed_PTMs;
+
             if (string.IsNullOrWhiteSpace(targetResult.Unexpected_Mod_Count))
                 targetResult.Unexpected_Mod_Count = sourceResult.Unexpected_Mod_Count;
+
+            if (string.IsNullOrWhiteSpace(targetResult.Unexpected_Modifications_Details))
+                targetResult.Unexpected_Modifications_Details = sourceResult.Unexpected_Modifications_Details;
+
+            if (string.IsNullOrWhiteSpace(targetResult.Variable_PTMs_Count))
+                targetResult.Variable_PTMs_Count = sourceResult.Variable_PTMs_Count;
+
+            if (string.IsNullOrWhiteSpace(targetResult.Variable_PTMs_Details))
+                targetResult.Variable_PTMs_Details = sourceResult.Variable_PTMs_Details;
 
             if (string.IsNullOrWhiteSpace(targetResult.MIScore))
                 targetResult.MIScore = sourceResult.MIScore;
 
-            if (string.IsNullOrWhiteSpace(targetResult.VariablePTMs))
-                targetResult.VariablePTMs = sourceResult.VariablePTMs;
+            if (string.IsNullOrWhiteSpace(targetResult.Alternative_PTM_explanation))
+                targetResult.Alternative_PTM_explanation = sourceResult.Alternative_PTM_explanation;
 
-            if (string.IsNullOrWhiteSpace(targetResult.Matched_peaks))
-                targetResult.Matched_peaks = sourceResult.Matched_peaks;
+            if (string.IsNullOrWhiteSpace(targetResult.Matched_Peaks))
+                targetResult.Matched_Peaks = sourceResult.Matched_Peaks;
 
-            if (string.IsNullOrWhiteSpace(targetResult.Matched_fragment_ions))
-                targetResult.Matched_fragment_ions = sourceResult.Matched_fragment_ions;
+            if (string.IsNullOrWhiteSpace(targetResult.Matched_Fragment_Ions))
+                targetResult.Matched_Fragment_Ions = sourceResult.Matched_Fragment_Ions;
+
+            if (string.IsNullOrWhiteSpace(targetResult.Matched_Exp_Fragments))
+                targetResult.Matched_Exp_Fragments = sourceResult.Matched_Exp_Fragments;
+
+            if (string.IsNullOrWhiteSpace(targetResult.Matched_Theo_Fragments))
+                targetResult.Matched_Theo_Fragments = sourceResult.Matched_Theo_Fragments;
 
             if (string.IsNullOrWhiteSpace(targetResult.PValue))
                 targetResult.PValue = sourceResult.PValue;
@@ -550,6 +608,12 @@ namespace PeptideHitResultsProcessor.Processor
 
             if (string.IsNullOrWhiteSpace(targetResult.Proteoform_QValue))
                 targetResult.Proteoform_QValue = sourceResult.Proteoform_QValue;
+
+            if (string.IsNullOrWhiteSpace(targetResult.Protein_Level_QValue))
+                targetResult.Protein_Level_QValue = sourceResult.Protein_Level_QValue;
+
+            if (string.IsNullOrWhiteSpace(targetResult.Proteoform_Classification))
+                targetResult.Proteoform_Classification = sourceResult.Proteoform_Classification;
 
             return true;
         }
@@ -670,6 +734,12 @@ namespace PeptideHitResultsProcessor.Processor
 
                     if (!headerParsed)
                     {
+                        if (lineIn.StartsWith("Number of identified", StringComparison.OrdinalIgnoreCase))
+                        {
+                            // The actual header line is preceded by three lines listing the number of identified PrSMs, proteoforms, and proteins; skip them
+                            continue;
+                        }
+
                         var validHeader = ParseTopPICResultsFileHeaderLine(lineIn, columnMapping);
 
                         if (!validHeader)
@@ -1084,6 +1154,7 @@ namespace PeptideHitResultsProcessor.Processor
                 }
 
                 DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Spectrum_ID], out searchResult.Spectrum_ID);
+                DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Precursor_ID], out searchResult.Precursor_ID);
                 DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.FragMethod], out searchResult.FragMethod);
 
                 if (!DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Scans], out searchResult.Scans))
@@ -1119,12 +1190,12 @@ namespace PeptideHitResultsProcessor.Processor
                 searchResult.ChargeNum = (short)StringUtilities.CIntSafe(searchResult.Charge, 0);
 
                 // Monoisotopic mass value of the observed precursor_mz
-                DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Precursor_mass], out searchResult.Precursor_mass);
+                DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Precursor_mass], out searchResult.Precursor_Mass);
 
                 var precursorMZ = 0.0;
 
                 // precursorMonoMass is Observed m/z, converted to monoisotopic mass
-                if (double.TryParse(searchResult.Precursor_mass, out var precursorMonoMass))
+                if (double.TryParse(searchResult.Precursor_Mass, out var precursorMonoMass))
                 {
                     if (searchResult.ChargeNum > 0)
                     {
@@ -1139,16 +1210,19 @@ namespace PeptideHitResultsProcessor.Processor
                 if (columnMapping[TopPICResultsFileColumns.Adjusted_precursor_mass] >= 0)
                 {
                     // Theoretical monoisotopic mass of the peptide (including mods), as computed by TopPIC; typically identical to Proteoform_Mass
-                    DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Adjusted_precursor_mass], out searchResult.Adjusted_precursor_mass);
+                    DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Adjusted_precursor_mass], out searchResult.Adjusted_Precursor_Mass);
 
-                    double.TryParse(searchResult.Adjusted_precursor_mass, out peptideMonoMassTopPIC);
+                    double.TryParse(searchResult.Adjusted_Precursor_Mass, out peptideMonoMassTopPIC);
                 }
                 else
                 {
                     peptideMonoMassTopPIC = 0;
                 }
 
+                DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.NTerminal_Label_Mass], out searchResult.NTerminal_Label_Mass);
                 DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Proteoform_ID], out searchResult.Proteoform_ID);
+                DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Proteoform_Intensity], out searchResult.Proteoform_Intensity);
+                DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Feature_ID], out searchResult.Feature_ID);
                 DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Feature_intensity], out searchResult.Feature_Intensity);
                 DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Feature_score], out searchResult.Feature_Score);
                 DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Feature_apex_time], out searchResult.Feature_Apex_Time);
@@ -1162,8 +1236,14 @@ namespace PeptideHitResultsProcessor.Processor
                 DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Last_residue], out searchResult.ResidueEnd);
 
                 DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Special_amino_acids], out searchResult.Special_amino_acids);
+                DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Database_Protein_Sequence], out searchResult.Database_Protein_Sequence);
 
-                if (!DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Proteoform], out searchResult.Proteoform))
+                if (DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Proteoform], out searchResult.Proteoform))
+                {
+                    DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Previous_Amino_Acid], out searchResult.Previous_Amino_Acid);
+                    DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Next_Amino_Acid], out searchResult.Next_Amino_Acid);
+                }
+                else
                 {
                     // Starting with TopPIC 1.5, proteoforms that map to multiple proteins will be listed multiple times in the _TopPIC_PrSMs.txt file
                     // The first protein will be in a result line with all the scores
@@ -1183,7 +1263,7 @@ namespace PeptideHitResultsProcessor.Processor
                         emptyColumns++;
                     if (string.IsNullOrWhiteSpace(searchResult.Charge))
                         emptyColumns++;
-                    if (string.IsNullOrWhiteSpace(searchResult.Precursor_mass))
+                    if (string.IsNullOrWhiteSpace(searchResult.Precursor_Mass))
                         emptyColumns++;
                     if (string.IsNullOrWhiteSpace(searchResult.Proteoform_ID))
                         emptyColumns++;
@@ -1244,17 +1324,26 @@ namespace PeptideHitResultsProcessor.Processor
                     searchResult.MH = PRISM.StringUtilities.DblToString(mPeptideSeqMassCalculator.ConvoluteMass(peptideMonoMassPHRP, 0), 6);
                 }
 
+                DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.ProForma], out searchResult.ProForma);
+
                 // Theoretical monoisotopic mass of the peptide (including mods), as computed by TopPIC; typically identical to Adjusted_precursor_mass
                 DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Proteoform_mass], out searchResult.Proteoform_mass);
 
                 DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Protein_Nterminal_form], out searchResult.Protein_Nterminal_Form);
+                DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Fixed_PTMs], out searchResult.Fixed_PTMs);
 
-                DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Unexpected_modifications], out searchResult.Unexpected_Mod_Count);
-                DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Variable_PTMs], out searchResult.VariablePTMs);
+                DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Unexpected_modifications_count], out searchResult.Unexpected_Mod_Count);
+                DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Unexpected_modifications_details], out searchResult.Unexpected_Modifications_Details);
+                DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Variable_PTMs_count], out searchResult.Variable_PTMs_Count);
+                DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Variable_PTMs_details], out searchResult.Variable_PTMs_Details);
+
                 DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.MIScore], out searchResult.MIScore);
+                DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Alternative_PTM_explanation], out searchResult.Alternative_PTM_explanation);
 
-                DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Matched_peaks], out searchResult.Matched_peaks);
-                DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Matched_fragment_ions], out searchResult.Matched_fragment_ions);
+                DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Matched_peaks], out searchResult.Matched_Peaks);
+                DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Matched_exp_fragments], out searchResult.Matched_Exp_Fragments);
+                DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Matched_fragment_ions], out searchResult.Matched_Fragment_Ions);
+                DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Matched_theo_fragments], out searchResult.Matched_Theo_Fragments);
 
                 DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Pvalue], out searchResult.PValue);
                 if (!double.TryParse(searchResult.PValue, out searchResult.PValueNum))
@@ -1265,8 +1354,8 @@ namespace PeptideHitResultsProcessor.Processor
                     // Assure that the following are truly integers (Matched_peaks and Matched_fragment_ions are often of the form 8.0)
                     searchResult.Unexpected_Mod_Count = AssureInteger(searchResult.Unexpected_Mod_Count, 0);   // Unexpected_Mod_Count
                     searchResult.Peaks = AssureInteger(searchResult.Peaks, 0);                                 // Peak_count
-                    searchResult.Matched_peaks = AssureInteger(searchResult.Matched_peaks, 0);                 // Matched_Peak_Count
-                    searchResult.Matched_fragment_ions = AssureInteger(searchResult.Matched_fragment_ions, 0); // Matched_Fragment_Ion_Count
+                    searchResult.Matched_Peaks = AssureInteger(searchResult.Matched_Peaks, 0);                 // Matched_Peak_Count
+                    searchResult.Matched_Fragment_Ions = AssureInteger(searchResult.Matched_Fragment_Ions, 0); // Matched_Fragment_Ion_Count
                 }
 
                 DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Evalue], out searchResult.Evalue);
@@ -1285,6 +1374,8 @@ namespace PeptideHitResultsProcessor.Processor
                 }
 
                 DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Proteoform_QValue], out searchResult.Proteoform_QValue);
+                DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Protein_level_QValue], out searchResult.Protein_Level_QValue);
+                DataUtilities.GetColumnValue(splitLine, columnMapping[TopPICResultsFileColumns.Proteoform_classification], out searchResult.Proteoform_Classification);
 
                 return true;
             }
@@ -1323,54 +1414,77 @@ namespace PeptideHitResultsProcessor.Processor
 
             // Headers for TopPIC 1.4
             // The P-Value column has been removed and the Q-Value and "Proteoform FDR" columns have been renamed
-            // Data file name    Prsm ID    Spectrum ID    Fragmentation    Scan(s)    Retention time    #peaks    Charge    Precursor mass    Adjusted precursor mass    Proteoform ID    Feature intensity    Feature score                                          Protein accession    Protein description    First residue    Last residue                           Proteoform                                                  #unexpected modifications    MIScore    #variable PTMs    #matched peaks    #matched fragment ions    E-value    Spectrum-level Q-value    Proteoform-level Q-value
+            // Data file name    Prsm ID    Spectrum ID    Fragmentation    Scan(s)    Retention time    #peaks    Charge    Precursor mass    Adjusted precursor mass    Proteoform ID                                          Feature intensity    Feature score                                          Protein accession    Protein description    First residue    Last residue                                                                               Proteoform                                                                                   #unexpected modifications                                                                     MIScore    #variable PTMs    #matched peaks    #matched fragment ions    E-value    Spectrum-level Q-value    Proteoform-level Q-value
 
             // Headers for TopPIC 1.4.13
             // Column Feature apex was added
-            // Data file name    Prsm ID    Spectrum ID    Fragmentation    Scan(s)    Retention time    #peaks    Charge    Precursor mass    Adjusted precursor mass    Proteoform ID    Feature intensity    Feature score    Feature apex                          Protein accession    Protein description    First residue    Last residue                           Proteoform                                                  #unexpected modifications    MIScore    #variable PTMs    #matched peaks    #matched fragment ions    E-value    Spectrum-level Q-value    Proteoform-level Q-value
+            // Data file name    Prsm ID    Spectrum ID    Fragmentation    Scan(s)    Retention time    #peaks    Charge    Precursor mass    Adjusted precursor mass    Proteoform ID                                          Feature intensity    Feature score    Feature apex                          Protein accession    Protein description    First residue    Last residue                                                                               Proteoform                                                                                   #unexpected modifications                                                                     MIScore    #variable PTMs    #matched peaks    #matched fragment ions    E-value    Spectrum-level Q-value    Proteoform-level Q-value
 
             // Headers for TopPIC 1.5.4
             // "Feature apex" was renamed to "Feature apex time", columns "MIScore" and "#variable PTMs" swapped places, and four columns were added
-            // Data file name    Prsm ID    Spectrum ID    Fragmentation    Scan(s)    Retention time    #peaks    Charge    Precursor mass    Adjusted precursor mass    Proteoform ID    Feature intensity    Feature score    Feature apex time    #Protein hits    Protein accession    Protein description    First residue    Last residue    Special amino acids    Proteoform    Proteoform mass    Protein N-terminal form    #unexpected modifications    #variable PTMs    MIScore    #matched peaks    #matched fragment ions    E-value    Spectrum-level Q-value    Proteoform-level Q-value
+            // Data file name    Prsm ID    Spectrum ID    Fragmentation    Scan(s)    Retention time    #peaks    Charge    Precursor mass    Adjusted precursor mass    Proteoform ID                                          Feature intensity    Feature score    Feature apex time    #Protein hits    Protein accession    Protein description    First residue    Last residue    Special amino acids                                                        Proteoform                       Proteoform mass    Protein N-terminal form                  #unexpected modifications                                 #variable PTMs                      MIScore    #matched peaks    #matched fragment ions                      E-value    Spectrum-level Q-value    Proteoform-level Q-value
+
+            // Headers for TopPIC 2.0.0
+            // Data file name    Prsm ID    Spectrum ID    Fragmentation    Scan(s)    Retention time    # Masses  Charge    Precursor mass    Adjusted precursor mass    Proteoform ID    Proteoform intensity    Feature ID    Feature intensity    Feature score    Feature apex time    # Protein hits   Protein accession    Protein description    First residue    Last residue    Special amino acids    Database protein sequence    Previous amino acid    Proteoform    Next amino acid    Proteoform mass    Protein N-terminal form    Fixed PTMs    # Unexpected modifications    Unexpected modifications    # Variable PTMs    Variable PTMs    MIScore    # Matched exp fragments    # Matched theo fragments           E-value    Spectrum-level Q-value    Proteoform-level Q-value    Protein-level Q-value
 
             var columnNames = new SortedDictionary<string, TopPICResultsFileColumns>(StringComparer.OrdinalIgnoreCase)
             {
                 {"Data file name", TopPICResultsFileColumns.SpectrumFileName},
                 {"Prsm ID", TopPICResultsFileColumns.Prsm_ID},
                 {"Spectrum ID", TopPICResultsFileColumns.Spectrum_ID},
+                {"Precursor ID", TopPICResultsFileColumns.Precursor_ID},                                 // New in TopPIC v2.0
                 {"Fragmentation", TopPICResultsFileColumns.FragMethod},
                 {"Scan(s)", TopPICResultsFileColumns.Scans},
                 {"Retention time", TopPICResultsFileColumns.RetentionTime},
                 {"#peaks", TopPICResultsFileColumns.Peaks},
+                {"# Masses", TopPICResultsFileColumns.Peaks},                                            // Renamed in TopPIC v2.0
                 {"Charge", TopPICResultsFileColumns.Charge},
                 {"Precursor mass", TopPICResultsFileColumns.Precursor_mass},
                 {"Adjusted precursor mass", TopPICResultsFileColumns.Adjusted_precursor_mass},
+                {"N-terminal label mass", TopPICResultsFileColumns.NTerminal_Label_Mass},                // New in TopPIC v2.0
                 {"Proteoform ID", TopPICResultsFileColumns.Proteoform_ID},
+                {"Proteoform intensity", TopPICResultsFileColumns.Proteoform_Intensity},                 // New in TopPIC v2.0
+                {"Feature ID", TopPICResultsFileColumns.Feature_ID},                                     // New in TopPIC v2.0
                 {"Feature intensity", TopPICResultsFileColumns.Feature_intensity},
                 {"Feature score", TopPICResultsFileColumns.Feature_score},
                 {"Feature apex", TopPICResultsFileColumns.Feature_apex_time},
-                {"Feature apex time", TopPICResultsFileColumns.Feature_apex_time},
+                {"Feature apex time", TopPICResultsFileColumns.Feature_apex_time},                       // Renamed in TopPIC v1.5.4
                 {"#Protein hits", TopPICResultsFileColumns.Protein_hits},
+                {"# Protein hits", TopPICResultsFileColumns.Protein_hits},                               // Renamed in TopPIC v2.0
                 {"Protein name", TopPICResultsFileColumns.Protein_accession},
                 {"Protein accession", TopPICResultsFileColumns.Protein_accession},
                 {"Protein description", TopPICResultsFileColumns.Protein_description},
                 {"First residue", TopPICResultsFileColumns.First_residue},
                 {"Last residue", TopPICResultsFileColumns.Last_residue},
                 {"Special amino acids", TopPICResultsFileColumns.Special_amino_acids},
+                {"Database protein sequence", TopPICResultsFileColumns.Database_Protein_Sequence},       // New in TopPIC v2.0
+                {"Previous amino acid", TopPICResultsFileColumns.Previous_Amino_Acid},                   // New in TopPIC v2.0
                 {"Proteoform", TopPICResultsFileColumns.Proteoform},
+                {"Next amino acid", TopPICResultsFileColumns.Next_Amino_Acid},                           // New in TopPIC v2.0
+                {"ProForma", TopPICResultsFileColumns.ProForma},                                         // New in TopPIC v2.0
                 {"Proteoform mass", TopPICResultsFileColumns.Proteoform_mass},
                 {"Protein N-terminal form", TopPICResultsFileColumns.Protein_Nterminal_form},
-                {"#unexpected modifications", TopPICResultsFileColumns.Unexpected_modifications},
-                {"#variable PTMs", TopPICResultsFileColumns.Variable_PTMs},
+                {"Fixed PTMs", TopPICResultsFileColumns.Fixed_PTMs},                                     // New in TopPIC v2.0
+                {"#unexpected modifications", TopPICResultsFileColumns.Unexpected_modifications_count},
+                {"# Unexpected modifications", TopPICResultsFileColumns.Unexpected_modifications_count}, // Renamed in TopPIC v2.0
+                {"Unexpected modifications", TopPICResultsFileColumns.Unexpected_modifications_details}, // New in TopPIC v2.0
+                {"#variable PTMs", TopPICResultsFileColumns.Variable_PTMs_count},
+                {"# Variable PTMs", TopPICResultsFileColumns.Variable_PTMs_count},                       // Renamed in TopPIC v2.0
+                {"Variable PTMs", TopPICResultsFileColumns.Variable_PTMs_details},                       // New in TopPIC v2.0
                 {"MIScore", TopPICResultsFileColumns.MIScore},
+                {"Alternative PTM explanation", TopPICResultsFileColumns.Alternative_PTM_explanation},   // New in TopPIC v2.0
                 {"#matched peaks", TopPICResultsFileColumns.Matched_peaks},
+                {"# Matched exp fragments", TopPICResultsFileColumns.Matched_exp_fragments},             // New in TopPIC v2.0
                 {"#matched fragment ions", TopPICResultsFileColumns.Matched_fragment_ions},
+                {"# Matched theo fragments", TopPICResultsFileColumns.Matched_theo_fragments},           // New in TopPIC v2.0
                 {"P-value", TopPICResultsFileColumns.Pvalue},
                 {"E-value", TopPICResultsFileColumns.Evalue},
                 {"Q-value (spectral FDR)", TopPICResultsFileColumns.Qvalue},
                 {"Spectrum-level Q-value", TopPICResultsFileColumns.Qvalue},
                 {"Proteoform FDR", TopPICResultsFileColumns.Proteoform_QValue},
-                {"Proteoform-level Q-value", TopPICResultsFileColumns.Proteoform_QValue}
+                {"Proteoform-level Q-value", TopPICResultsFileColumns.Proteoform_QValue},
+                {"Protein-level Q-value", TopPICResultsFileColumns.Protein_level_QValue},                // New in TopPIC v2.0
+                {"Proteoform classification", TopPICResultsFileColumns.Proteoform_classification}        // New in TopPIC v2.0
             };
 
             columnMapping.Clear();
@@ -1395,8 +1509,7 @@ namespace PeptideHitResultsProcessor.Processor
                     else
                     {
                         // Unrecognized column name
-                        Console.WriteLine(
-                            "Warning: Unrecognized column header name '" + splitLine[index] + "' in ParseTopPICResultsFileHeaderLine");
+                        Console.WriteLine("Warning: Unrecognized column header name '{0}' in ParseTopPICResultsFileHeaderLine", splitLine[index]);
                     }
                 }
             }
@@ -1903,7 +2016,7 @@ namespace PeptideHitResultsProcessor.Processor
         {
             try
             {
-                // Primary Columns
+                // Primary Columns (ToDo: update these comments to match the current TopPIC output)
                 //
                 // TopPIC
                 // ResultID  Scan  Prsm_ID  Spectrum_ID  FragMethod  Charge  PrecursorMZ  DelM  DelM_PPM  MH  Peptide  Proteoform_ID  Feature_Intensity  Feature_Score  Feature_Apex_Time  Protein_Count  Protein  Protein_N-terminal_Form  ResidueStart  ResidueEnd  Unexpected_Mod_Count  Peak_Count  Matched_Peak_Count  Matched_Fragment_Ion_Count  PValue  Rank_PValue  EValue  QValue  ProteoformFDR  VariablePTMs
@@ -1912,16 +2025,23 @@ namespace PeptideHitResultsProcessor.Processor
                 {
                     resultID.ToString(),
                     searchResult.ScanNum.ToString(),
+                    searchResult.RetentionTime,
                     searchResult.Prsm_ID,
                     searchResult.Spectrum_ID,
+                    searchResult.Precursor_ID,              // New in TopPIC v2.0
                     searchResult.FragMethod,
                     searchResult.Charge,
                     searchResult.PrecursorMZ,
                     searchResult.DelM,
                     searchResult.DelM_PPM,
                     searchResult.MH,                        // Theoretical monoisotopic peptide MH (including mods), as computed by PHRP; note that this is (M+H)+
+                    searchResult.NTerminal_Label_Mass,      // New in TopPIC v2.0
+                    searchResult.Previous_Amino_Acid,       // New in TopPIC v2.0
                     searchResult.Proteoform,                // aka Peptide
+                    searchResult.Next_Amino_Acid,           // New in TopPIC v2.0
                     searchResult.Proteoform_ID,
+                    searchResult.Proteoform_Intensity,      // New in TopPIC v2.0
+                    searchResult.Feature_ID,
                     searchResult.Feature_Intensity,
                     searchResult.Feature_Score,
                     searchResult.Feature_Apex_Time,
@@ -1931,10 +2051,13 @@ namespace PeptideHitResultsProcessor.Processor
                     // Skip Proteoform_mass since nearly the same as MH
                     searchResult.ResidueStart,
                     searchResult.ResidueEnd,
-                    searchResult.Unexpected_Mod_Count,       // Unexpected_Mod_Count
-                    searchResult.Peaks,                      // Peak_count
-                    searchResult.Matched_peaks,              // Matched_Peak_Count
-                    searchResult.Matched_fragment_ions       // Matched_Fragment_Ion_Count
+                    searchResult.Unexpected_Mod_Count,              // Unexpected_Mod_Count
+                    searchResult.Unexpected_Modifications_Details,  // New in TopPIC v2.0
+                    searchResult.Peaks,                             // Peak_count
+                    searchResult.Matched_Peaks,                     // Matched_Peak_Count
+                    searchResult.Matched_Fragment_Ions,             // Matched_Fragment_Ion_Count
+                    searchResult.Matched_Exp_Fragments,
+                    searchResult.Matched_Theo_Fragments
                 };
 
                 if (dataHasPValues)
@@ -1946,7 +2069,10 @@ namespace PeptideHitResultsProcessor.Processor
                 data.Add(searchResult.Evalue);
                 data.Add(searchResult.Qvalue);
                 data.Add(searchResult.Proteoform_QValue);
-                data.Add(searchResult.VariablePTMs);
+                data.Add(searchResult.Protein_Level_QValue);        // New in TopPIC v2.0
+                data.Add(searchResult.Proteoform_Classification);   // New in TopPIC v2.0
+                data.Add(searchResult.Variable_PTMs_Count);
+                data.Add(searchResult.Variable_PTMs_Details);       // New in TopPIC v2.0
 
                 writer.WriteLine(StringUtilities.CollapseList(data));
             }
