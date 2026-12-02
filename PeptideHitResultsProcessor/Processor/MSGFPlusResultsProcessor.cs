@@ -62,7 +62,7 @@ namespace PeptideHitResultsProcessor.Processor
     /// </remarks>
     public class MSGFPlusResultsProcessor : PHRPBaseClass
     {
-        // Ignore Spelling: da, Evalue, fht, frag, kv, methylation, MSGF, msgfdb, MSGFPlus
+        // Ignore Spelling: da, Evalue, fht, frag, kv, methylation, MSGF, msgfdb, MSGFPlus, mts
         // Ignore Spelling: NTT, novo, pre, Prefiltered, struct, structs, tda, tsv, udt
 
         /// <summary>

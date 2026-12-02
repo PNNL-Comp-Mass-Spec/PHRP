@@ -8,7 +8,7 @@
     /// </remarks>
     internal class TopPICPrSMs
     {
-        // Ignore Spelling: Evalue, Frag, Nterminal, Prot, proteoform, Prsm, Qvalue
+        // Ignore Spelling: Evalue, Forma, Frag, Nterminal, Prot, proteoform, Prsm, PTM, Qvalue, Theo
 
         // ReSharper disable NotAccessedField.Local
 

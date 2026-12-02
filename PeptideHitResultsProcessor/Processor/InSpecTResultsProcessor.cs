@@ -33,7 +33,7 @@ namespace PeptideHitResultsProcessor.Processor
     /// <remarks>The modification definition information is determined from the InSpecT parameter file</remarks>
     public class InSpecTResultsProcessor : PHRPBaseClass
     {
-        // Ignore Spelling: cterminal, Da, Daltons, fht, Fscore, methylation, ModDefs
+        // Ignore Spelling: cterminal, Da, Daltons, fht, Fscore, methylation, ModDefs, mts
         // Ignore Spelling: nterminal, NTT, phos, phosphorylation, Pos, PValue, TotalPRMScore, txt
 
         /// <summary>

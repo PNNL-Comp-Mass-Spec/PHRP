@@ -2055,7 +2055,7 @@ namespace PeptideHitResultsProcessor.Processor
         /// </summary>
         /// <param name="pepToProteinMapping">List of peptide to protein map values</param>
         /// <param name="peptideToFind">Peptide to find</param>
-        /// <returns>Index of the match if found, otherwise a negative number (based on a bitwise complement calculation)</returns>
+        /// <returns>Index of the match if found, otherwise a negative number (based on a bit-wise complement calculation)</returns>
         protected int FindFirstMatchInPepToProteinMapping(List<PepToProteinMapping> pepToProteinMapping, string peptideToFind)
         {
             // Use binary search to find this peptide in pepToProteinMapping

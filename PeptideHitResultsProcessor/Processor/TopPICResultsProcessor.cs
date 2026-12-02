@@ -30,8 +30,8 @@ namespace PeptideHitResultsProcessor.Processor
     /// </summary>
     public class TopPICResultsProcessor : PHRPBaseClass
     {
-        // Ignore Spelling: acetyl, Cysteine, Da, enums, fht, Frag, methylation, monoisotopic
-        // Ignore Spelling: proteoform, proteoforms, Prsm, Pvalue, syn, toppic, txt
+        // Ignore Spelling: acetyl, Cysteine, Da, enums, fht, Frag, methylation, monoisotopic, mts
+        // Ignore Spelling: proteoform, proteoforms, Prsm, Pvalue, syn, theo, toppic, txt
 
         /// <summary>
         /// Constructor
