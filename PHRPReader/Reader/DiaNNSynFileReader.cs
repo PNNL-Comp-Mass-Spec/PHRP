@@ -1,7 +1,7 @@
-﻿using PHRPReader.Data;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using PHRPReader.Data;
 
 namespace PHRPReader.Reader
 {
